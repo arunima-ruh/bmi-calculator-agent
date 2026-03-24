@@ -1,0 +1,52 @@
+system_name: bmi-calculator-agent
+description: On-demand BMI calculator with metric units, WHO classification, history tracking, Telegram delivery
+
+tables:
+  - table: result_metrics
+    description: Numeric health metrics from each BMI calculation
+    records:
+      - metric_name: bmi_value
+        description: Calculated BMI value (weight/height²)
+        source_skill: bmi-calculation
+        unit: kg/m²
+        type: float
+      
+      - metric_name: weight_kg
+        description: User weight in kilograms at time of calculation
+        source_skill: bmi-calculation
+        unit: kg
+        type: float
+      
+      - metric_name: height_cm
+        description: User height in centimeters at time of calculation
+        source_skill: bmi-calculation
+        unit: cm
+        type: float
+
+  - table: result_narratives
+    description: Human-readable BMI classification and health advice
+    records:
+      - narrative_type: bmi_classification
+        description: WHO classification (underweight/normal/overweight/obese)
+        source_skill: bmi-calculation
+        format: text
+        categories:
+          - Underweight (BMI < 18.5)
+          - Normal weight (18.5 ≤ BMI < 25)
+          - Overweight (25 ≤ BMI < 30)
+          - Obese (BMI ≥ 30)
+      
+      - narrative_type: health_advice
+        description: Contextual health recommendations based on BMI category
+        source_skill: bmi-calculation
+        format: text
+
+provision:
+  organisation_id: ${DATA_INGESTION_ORG_ID}
+  agent_id: bmi-calculator-agent
+  auto_provision: true
+
+notes: |
+  This schema is automatically provisioned on agent first run.
+  All writes go through the data-ingestion service.
+  History is preserved with run_id for tracking.

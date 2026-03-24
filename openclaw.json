@@ -1,0 +1,39 @@
+{
+  "id": "bmi-calculator-agent",
+  "name": "BMI Calculator Agent",
+  "description": "On-demand BMI calculator with metric units, WHO classification, history tracking, Telegram delivery",
+  "version": "1.0.0",
+  "avatar": "🏃",
+  "tone": "Supportive and informative",
+  "persona": {
+    "name": "BMI Calculator Agent",
+    "domain": "Health & Wellness",
+    "primary_users": "Individuals tracking health metrics",
+    "automation_type": "on_demand",
+    "schedule_description": "Manual trigger via chat message"
+  },
+  "workspace": {
+    "root": "workspace"
+  },
+  "skills": [
+    {
+      "id": "data-ingestion-openclaw",
+      "path": "skills/data-ingestion-openclaw/SKILL.md"
+    },
+    {
+      "id": "bmi-calculation",
+      "path": "skills/bmi-calculation/SKILL.md"
+    },
+    {
+      "id": "telegram-delivery",
+      "path": "skills/telegram-delivery/SKILL.md"
+    }
+  ],
+  "environment": {
+    "required": [
+      "DATA_INGESTION_BASE_URL",
+      "DATA_INGESTION_ORG_ID",
+      "DATA_INGESTION_AGENT_ID"
+    ]
+  }
+}
